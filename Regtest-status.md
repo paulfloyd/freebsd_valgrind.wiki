@@ -43,13 +43,12 @@ tls_threads - a test for Linux-specific detection of tls which can't work on Fre
 
 ### Tests in drd
 
-DRD - 98.4% good
+DRD - 99.2% good
 
 ```
-== 126 tests, 2 stderr failures, 1 stdout failure, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
+== 126 tests, 1 stderr failures, 1 stdout failure, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
 drd/tests/dlopen                         (stdout)
 drd/tests/dlopen                         (stderr)
-drd/tests/std_list                       (stderr)
 ```
 
 dlopen - crash, may need some hooks for dlopen. See issue #57  
