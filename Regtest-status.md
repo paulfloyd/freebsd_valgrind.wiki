@@ -4,17 +4,6 @@
 
 ## amd64 / GCC results
 
-### Tests in none
-
-99.5% good
-
-```
-== 206 tests, 1 stderr failure, 0 stdout failures, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
-none/tests/rlimit_nofile                 (stderr)
-```
-
-The one failure seems to because of a socket opened by KDE/krunner. See issue #34  
-
 ### Tests in memcheck
 
 99.2% good
@@ -86,8 +75,9 @@ drd/tests/omp_prime_racy                 (stderr)
 drd/tests/tc04_free_lock                 (stderr)
 drd/tests/tc23_bogus_condwait            (stderr)
 ```
-
-tc04_free_lock - line number differences (two are zero)  
+atomic_var - wrong varinfo, see issue #140  
+omp* - unanalyzed issues with clang OpenMP  
+tc04_free_lock - line number differences (two are zero), probably the same as issue #70 
 
 ## x86 / GCC results
 
@@ -96,30 +86,17 @@ As amd64 / gcc except the following extra failures
 ### Tests in none
 
 ```
-none/tests/fdleak_cmsg
 none/tests/manythreads
 none/tests/pth_self_kill_15_other
 ```
-fdleak_cmsg - looks like a minor issue filtering open file descriptors  
 manythreads - aborts after running 8192 threads, see issue #85  
-th_self_kill_15_other - signal mask / exitreason problem, see issue #83
+pth_self_kill_15_other - signal mask / exitreason problem, see issue #83
 
 ### Tests in memcheck
 
 ## x86 / clang results
 
-### Tests in none
-
-```
-== 162 tests, 2 stderr failures, 1 stdout failure, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
-none/tests/manythreads                   (stdout)
-none/tests/manythreads                   (stderr)
-none/tests/pth_self_kill_15_other        (stderr)
-
-```
-
-manythreads - fails after 8192 threads have run, see issue #85  
-pth_self_kill_15_other - SIGSEGV in host, see issue #83  
+As x86 / GCC except:
 
 ### Tests in memcheck
 
@@ -132,7 +109,7 @@ memcheck/tests/varinfo5
 ```
 
 memcheck/tests/dw4 - one different error message and one difference to location of error. See issue #125  
-Some more clang leak/clientreq and varindo issues.
+Some more clang leak/clientreq and varinfo issues.
 
 ### Tests in DRD
 
@@ -153,13 +130,13 @@ sigalrm - same as issue #122
 
 # Regtest status for FreeBSD 13
 
-Around 70 tests failing. Mostly related to clang varinfo.
+70 tests failing. Mostly related to clang varinfo.
 
 # Regtest status for FreeBSD 11.3
 
 amd64/clang build
 
-== 718 tests, 32 stderr failures, 2 stdouts failure, 0 stderrB failures, 0 stdout
+== 720 tests, 29 stderr failures, 2 stdouts failure, 0 stderrB failures, 0 stdout
 B failures, 0 post failures ==
 
 Extra failures compared to FreeBSD 12.1 amd64/clang
