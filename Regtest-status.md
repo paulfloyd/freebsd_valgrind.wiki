@@ -41,7 +41,6 @@ drd/tests/dlopen                         (stderr)
 ```
 
 dlopen - crash, may need some hooks for dlopen. See issue #57  
-std_list - lots of errors related to setlocale  
 
 ## amd64 / clang results
 
