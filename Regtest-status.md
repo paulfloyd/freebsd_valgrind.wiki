@@ -17,7 +17,7 @@ memcheck/tests/gone_abrt_xml             (stderr)
 descr_belowsp - missing info on stack guard in message. See issue #101  
 gone_abrt_xml - differences in signal details. See issue #102  
 
-### Tests in massif, callgrind and cachegrind, dhat, gdbserver_tests
+### Tests in drd, massif, callgrind, cachegrind, dhat and gdbserver all 100% pass
 
 ### Tests in helgrind
 
@@ -29,18 +29,6 @@ helgrind/tests/tls_threads               (stderr)
 
 ```
 tls_threads - a test for Linux-specific detection of tls which can't work on FreeBSD. See issue #113  
-
-### Tests in drd
-
-DRD - 99.2% good
-
-```
-== 126 tests, 1 stderr failures, 1 stdout failure, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
-drd/tests/dlopen                         (stdout)
-drd/tests/dlopen                         (stderr)
-```
-
-dlopen - crash, may need some hooks for dlopen. See issue #57  
 
 ## amd64 / clang results
 
