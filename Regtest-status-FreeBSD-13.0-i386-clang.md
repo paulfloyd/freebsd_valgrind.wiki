@@ -5,17 +5,14 @@ There are the following extra failures compared to amd64 clang
 ```
 none/tests/fdleak_cmsg                   (stderr)
 none/tests/manythreads
-none/tests/pth_self_kill_15_other
 ```
 manythreads - aborts after running 8192 threads, see issue #85  
-pth_self_kill_15_other - signal mask / exitreason problem, see issue #83
 
 
 ### Tests in memcheck
 
 ```
 memcheck/tests/dw4
-memcheck/tests/freebsd/scalar
 memcheck/tests/leak-cases-full           (stderr)
 memcheck/tests/leak-cases-summary        (stderr)
 memcheck/tests/leak-cycle                (stderr)
@@ -34,15 +31,13 @@ dw4 - one different error message and one difference to location of error. See i
 drd/tests/annotate_smart_pointer         (stderr)
 drd/tests/annotate_trace_memory          (stderr)
 drd/tests/annotate_trace_memory_xml      (stderr)
-drd/tests/sigalrm                        (stderr)
-drd/tests/concurrent_close               (stderr)
-drd/tests/pth_uninitialized_cond         (stderr)
-drd/tests/sigalrm                        (stderr)
 ```
 
 annotate* - extra errors, see issue #126  
-concurrent_close - extra errors, see issue #126  
-pth_uninitialized_cond - SIGSEGV, see issue #127  
-sigalrm - same as issue #122  
 
+### Tests in none
 
+```
+Bug 445032
+valgrind/memcheck crash with SIGSEGV when SIGVTALRM timer used and libthr.so associated
+```
