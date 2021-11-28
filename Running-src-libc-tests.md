@@ -3,6 +3,8 @@ Here are some results from running the FreeBSD lib c tests
 Here's what I tried
 
 - copied /usr/src into my home directory
+- alternatively,  git clone https://git.freebsd.org/src.git
+- git checkout stable/13
 - did a build with debug enabled - didn't note the options I used, will update here if/when I rediscover. Build world is very slow.
 - cd src/lib/libc/tests and then to a subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
