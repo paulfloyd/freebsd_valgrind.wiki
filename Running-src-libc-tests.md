@@ -5,7 +5,7 @@ Here's what I tried
 - copied /usr/src into my home directory
 - alternatively,  git clone https://git.freebsd.org/src.git
 - git checkout stable/13
-- did a build with debug enabled - didn't note the options I used, will update here if/when I rediscover. Build world is very slow.
+- did a build with debug enabled - below is a normal build
 ```
 #!/usr/local/bin/ksh93
 
@@ -23,6 +23,8 @@ cd $BUILD_ROOT/src
 make -DNO_CLEAN buildworld "$@"
 
 ```
+- the about takes about 2.5 hours
+- what are the clean / debug flags?
 - cd src/lib/libc/tests and then to a subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
 - look a the results : kyua report
