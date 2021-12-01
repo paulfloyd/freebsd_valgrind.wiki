@@ -6,6 +6,23 @@ Here's what I tried
 - alternatively,  git clone https://git.freebsd.org/src.git
 - git checkout stable/13
 - did a build with debug enabled - didn't note the options I used, will update here if/when I rediscover. Build world is very slow.
+```
+#!/usr/local/bin/ksh93
+
+export BUILD_ROOT=/usr/home/paulf/build/src
+
+export MAKEOBJDIRPREFIX="$BUILD_ROOT/obj"
+export CHROOTDIR="$BUILD_ROOT/var"
+
+#ncpu="$(sysctl -n hw.ncpu)"
+
+mkdir -p $MAKEOBJDIRPREFIX
+mkdir -p $CHROOTDIR
+
+cd $BUILD_ROOT/src
+make -DNO_CLEAN buildworld "$@"
+
+```
 - cd src/lib/libc/tests and then to a subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
 - look a the results : kyua report
