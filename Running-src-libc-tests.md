@@ -24,7 +24,7 @@ make -DNO_CLEAN buildworld "$@"
 
 ```
 - the about takes about 2.5 hours
-- what are the clean / debug flags?
+- run the above script with "WITH_DEBUG=YES"
 - cd src/lib/libc/tests and then to a subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
 - look a the results : kyua report
