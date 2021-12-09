@@ -25,7 +25,9 @@ make -DNO_CLEAN buildworld "$@"
 ```
 - the about takes about 2.5 hours
 - run the above script with "WITH_DEBUG=YES"
+- cd to src/lib/libnetbsd mand run make there
 - cd src/lib/libc/tests and then to a subdir
+- run make in the subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
 - look a the results : kyua report
 
