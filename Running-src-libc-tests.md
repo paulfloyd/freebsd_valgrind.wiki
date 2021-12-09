@@ -33,10 +33,7 @@ make -DNO_CLEAN buildworld "$@"
 
 Some examples
 
-In stdlib, 1 fail
-posix_memalign_test:aligned_alloc_basic  ->  failed: /usr/home/paulf/build/src/contrib/netbsd-tests/lib/libc/stdlib/t_posix_memalign.c:114: errno != ENOMEM: aligned_alloc: No error: 0  [0.643s]
-
-Looks like this is because the aligned_alloc wrapper in vg_replace_malloc.c doesn't set errno (also the conditions look a bit different).
+In stdlib, 1 fail dylib not found
 
 In gen
 floatunditf_test:floatunditf  ->  failed: 14 checks failed; see output for more details  [0.666s]  
