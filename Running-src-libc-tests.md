@@ -23,9 +23,11 @@ cd $BUILD_ROOT/src
 make -DNO_CLEAN buildworld "$@"
 
 ```
-- the about takes about 2.5 hours
+- takes about 2.5 hours
 - run the above script with "WITH_DEBUG=YES"
-- cd to src/lib/libnetbsd mand run make there
+- use -j 4 for a bit of speed
+- incremental builds seem to have problems copying over files requiring running without NO_CLEAN which is a full build
+- cd to src/lib/libnetbsd and run make there
 - cd src/lib/libc/tests and then to a subdir
 - run make in the subdir
 - run the tests : valgrind --trace-children=yes -q kyua test -k Kyuafile
