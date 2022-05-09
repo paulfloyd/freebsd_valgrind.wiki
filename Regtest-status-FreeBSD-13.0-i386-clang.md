@@ -34,10 +34,3 @@ drd/tests/annotate_trace_memory_xml      (stderr)
 ```
 
 annotate* - extra errors, see issue #126  
-
-### Tests in none
-
-```
-Bug 445032
-valgrind/memcheck crash with SIGSEGV when SIGVTALRM timer used and libthr.so associated
-```
