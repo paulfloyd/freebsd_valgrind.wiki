@@ -3,13 +3,11 @@
 99.2% good
 
 ```
-== 252 tests, 2 stderr failures, 0 stdout failures, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
+== 252 tests, 1 stderr failures, 0 stdout failures, 0 stderrB failures, 0 stdoutB failures, 0 post failures ==
 memcheck/tests/descr_belowsp             (stderr)
-memcheck/tests/gone_abrt_xml             (stderr)
 ```
 
 descr_belowsp - missing info on stack guard in message. See issue #101  
-gone_abrt_xml - differences in signal details. See issue #102  
 
 ## Tests in drd
 
