@@ -7,22 +7,19 @@ none/tests/fdleak_cmsg                   (stderr)
 none/tests/manythreads
 ```
 manythreads - aborts after running 8192 threads, see issue #85  
+fdleak_cmesg - I think that this is a FreeBSD regression, see issue #164  
 
 
 ### Tests in memcheck
 
 ```
 memcheck/tests/dw4
-memcheck/tests/leak-cases-full           (stderr)
-memcheck/tests/leak-cases-summary        (stderr)
-memcheck/tests/leak-cycle                (stderr)
-memcheck/tests/leak-tree                 (stderr)
 memcheck/tests/leak_cpp_interior         (stderr)
-memcheck/tests/lks                       (stderr)
 memcheck/tests/manuel1                   (stderr)
 ```
 
 dw4 - one different error message and one difference to location of error. See issue #125  
+leak_cpp_interior - I think that this is a pointer to memory hanging around in ECX  
 
 ### Tests in DRD
 
@@ -33,4 +30,4 @@ drd/tests/annotate_trace_memory          (stderr)
 drd/tests/annotate_trace_memory_xml      (stderr)
 ```
 
-annotate* - extra errors, see issue #126  
+annotate* - extra errors  
