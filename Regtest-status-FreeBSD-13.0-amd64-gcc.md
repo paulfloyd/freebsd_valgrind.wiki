@@ -21,9 +21,9 @@ drd/tests/fork-parallel                  (stderr)
 drd/tests/thread_name_freebsd            (stderr)
 drd/tests/trylock                        (stderr)
 ```
-fork-parallel - intermittent failure, see issue #170
-thread_name_freebsd - testcase crashes with SIGSEGV, see issue #172
-trylock - pthread_rwlock_trywrlock changed to pthread_rwlock_wrlock in callstack, see issue 171
+fork-parallel - intermittent failure, see issue #170  
+thread_name_freebsd - testcase crashes with SIGSEGV, see issue #172  
+trylock - pthread_rwlock_trywrlock changed to pthread_rwlock_wrlock in callstack, see issue 171  
 
 
 ### Tests in helgrind
