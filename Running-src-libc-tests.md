@@ -4,7 +4,7 @@ Here's what I tried
 
 - copied /usr/src into my home directory
 - alternatively,  git clone https://git.freebsd.org/src.git
-- git checkout stable/13
+- git checkout releng/14.0 (or whatever corresponds to the system I'm testing on)
 - did a build with debug enabled - below is a normal build
 ```
 #!/usr/local/bin/ksh93
