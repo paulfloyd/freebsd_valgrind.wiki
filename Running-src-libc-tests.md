@@ -6,6 +6,21 @@ Here's what I tried
 - alternatively,  git clone https://git.freebsd.org/src.git
 - git checkout releng/14.0 (or whatever corresponds to the system I'm testing on)
 - did a build with debug enabled - below is a normal build
+
+FreeBSD doesn't seem to have an easy way to build everything with debug info. Ports have WITH_DEBUG=yes but not core.
+
+So I just added
+
+```
+CFLAGS+=-g
+CXXFLAGS+=-g
+```
+
+to /etc/make.conf
+
+Obviously that's only for this kind of testing.
+
+
 ```
 #!/usr/local/bin/ksh93
 
@@ -24,7 +39,6 @@ make -DNO_CLEAN buildworld "$@"
 
 ```
 - takes about 2.5 hours
-- run the above script with "WITH_DEBUG=YES"
 - use -j 4 for a bit of speed
 - incremental builds seem to have problems copying over files requiring running without NO_CLEAN which is a full build
 - cd to src/lib/libnetbsd and run make there
